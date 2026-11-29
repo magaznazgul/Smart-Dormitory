@@ -7,10 +7,14 @@ import com.smartdormitory.infra.*;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
+import java.nio.charset.StandardCharsets;
 
 public class ConsoleUI {
 
-    private final Scanner scanner = new Scanner(System.in);
+    private final Scanner scanner = new Scanner(
+            System.in,
+            StandardCharsets.UTF_8
+    );
 
     private final RequestService requestService;
     private final VisitorCollection visitorCollection;
@@ -19,9 +23,29 @@ public class ConsoleUI {
     private final List<Announcement> announcements = new ArrayList<>();
 
     public ConsoleUI() {
-        InMemoryRequestRepository repository = new InMemoryRequestRepository();
 
-        requestService = new RequestService(repository);
+        String repositoryMode = System.getProperty("repository", "memory");
+
+        RequestRepository repository;
+
+        if (repositoryMode.equalsIgnoreCase("sqlite")) {
+            SqliteRequestRepository sqliteRepository =
+                    new SqliteRequestRepository();
+
+            repository = sqliteRepository;
+
+            requestService = new RequestService(repository);
+            requestService.addObserver(sqliteRepository);
+
+            System.out.println("SQLite режимі қосылды.");
+        } else {
+            repository = new InMemoryRequestRepository();
+
+            requestService = new RequestService(repository);
+
+            System.out.println("InMemory режимі қосылды.");
+        }
+
         requestService.registerFactory("cleaning", new CleaningRequestFactory());
         requestService.addObserver(new ResidentNotificationObserver());
 

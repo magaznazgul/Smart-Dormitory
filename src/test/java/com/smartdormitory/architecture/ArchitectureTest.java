@@ -31,6 +31,7 @@ class ArchitectureTest {
                 "domain.Visitor",
                 "domain.VisitorCollection",
                 "infra.InMemoryRequestRepository",
+                "infra.SqliteRequestRepository",
                 "infra.LegacySmsService",
                 "infra.SmsNotificationAdapter",
                 "service.GeneralRequestFactory",
