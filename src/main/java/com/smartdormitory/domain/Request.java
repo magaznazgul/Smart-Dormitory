@@ -8,6 +8,7 @@ public class Request {
     private String description;
     private String category;
     private RequestStatus status;
+    private RequestState state = new NewRequestState();
 
     public Request(int id, String residentName,
                    String roomNumber, String description,
@@ -18,7 +19,7 @@ public class Request {
         this.roomNumber = roomNumber;
         this.description = description;
         this.category = category;
-        this.status = RequestStatus.NEW;
+        this.status = state.getStatus();
     }
 
     public int getId() {
@@ -47,6 +48,27 @@ public class Request {
 
     public void setStatus(RequestStatus status) {
         this.status = status;
+    }
+
+    public void setState(RequestState state) {
+        this.state = state;
+        this.status = state.getStatus();
+    }
+
+    public void accept() {
+        state.accept(this);
+    }
+
+    public void startProgress() {
+        state.startProgress(this);
+    }
+
+    public void complete() {
+        state.complete(this);
+    }
+
+    public void reject() {
+        state.reject(this);
     }
 
     @Override

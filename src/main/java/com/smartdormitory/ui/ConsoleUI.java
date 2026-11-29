@@ -22,6 +22,7 @@ public class ConsoleUI {
         InMemoryRequestRepository repository = new InMemoryRequestRepository();
 
         requestService = new RequestService(repository);
+        requestService.registerFactory("cleaning", new CleaningRequestFactory());
         requestService.addObserver(new ResidentNotificationObserver());
 
         visitorCollection = new VisitorCollection();
