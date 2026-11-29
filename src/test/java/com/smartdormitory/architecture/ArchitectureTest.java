@@ -30,7 +30,6 @@ class ArchitectureTest {
                 "domain.RequestStatus",
                 "domain.Visitor",
                 "domain.VisitorCollection",
-                "domain.VisitorIterator",
                 "infra.InMemoryRequestRepository",
                 "infra.LegacySmsService",
                 "infra.SmsNotificationAdapter",

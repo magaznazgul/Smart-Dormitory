@@ -2,7 +2,7 @@
 
 ## 1. Factory Method (Фабрикалық әдіс)
 
-- **Паттерн:** Factory Method
+- **Санаты:** Creational
 - **Дәріс тақырыбы:** Құрушы паттерндер (Creational Design Patterns)
 - **Мәселе:** Өтінімдердің әртүрлі түрлерін құру логикасын бір-бірінен бөлу қажет.
 - **Кластар:** `RequestFactory`, `RepairRequestFactory`, `GeneralRequestFactory`
@@ -11,7 +11,7 @@
 
 ## 2. Adapter (Адаптер)
 
-- **Паттерн:** Adapter
+- **Санаты:** Structural
 - **Дәріс тақырыбы:** Құрылымдық паттерндер (Structural Design Patterns)
 - **Мәселе:** Ескі SMS қызметінің интерфейсі жаңа хабарлама жіберу интерфейсіне сәйкес келмейді.
 - **Кластар:** `NotificationService`, `LegacySmsService`, `SmsNotificationAdapter`
@@ -20,7 +20,7 @@
 
 ## 3. Observer (Бақылаушы)
 
-- **Паттерн:** Observer
+- **Санаты:** Behavioral
 - **Дәріс тақырыбы:** Мінез-құлық паттерндері (Behavioral Design Patterns)
 - **Мәселе:** Өтінімнің күйі өзгерген кезде тұрғынға автоматты түрде хабарлау қажет.
 - **Кластар:** `RequestObserver`, `ResidentNotificationObserver`, `RequestService`
@@ -29,16 +29,18 @@
 
 ## 4. Iterator (Итератор)
 
-- **Паттерн:** Iterator
+- **Санаты:** Behavioral
 - **Дәріс тақырыбы:** Мінез-құлық паттерндері (Behavioral Design Patterns)
 - **Мәселе:** Келушілер тізімін оның ішкі құрылымын көрсетпей біртіндеп қарау қажет.
-- **Кластар:** `VisitorIterator`, `VisitorCollection`, `Visitor`
+- **Кластар:** `VisitorCollection`, `Visitor`
 - **Тест:** `IteratorTest`
+- **Іске асырылуы:** Java тілінің стандартты `Iterator` механизмі қолданылады.
+- **Өзгеріс:** Артық `VisitorIterator` класы жойылды.
 - **Балама паттерн:** Stream API
 
 ## 5. State (Күй)
 
-- **Паттерн:** State
+- **Санаты:** Behavioral
 - **Дәріс тақырыбы:** Мінез-құлық паттерндері (Behavioral Design Patterns)
 - **Мәселе:** Өтінімнің ағымдағы күйіне байланысты орындалатын әрекеттерді басқару қажет.
 - **Кластар:** `RequestState`, `NewRequestState`, `AcceptedRequestState`, `InProgressRequestState`, `CompletedRequestState`, `RejectedRequestState`, `Request`
@@ -47,7 +49,7 @@
 
 ## 6. Strategy (Стратегия)
 
-- **Паттерн:** Strategy
+- **Санаты:** Behavioral
 - **Дәріс тақырыбы:** Мінез-құлық паттерндері (Behavioral Design Patterns)
 - **Мәселе:** Өтінімнің басымдық деңгейін әртүрлі алгоритмдер арқылы есептеу қажет.
 - **Кластар:** `RequestPriorityStrategy`, `RepairPriorityStrategy`, `GeneralPriorityStrategy`, `RequestPriorityContext`
@@ -56,7 +58,7 @@
 
 ## 7. Builder (Құрастырушы)
 
-- **Паттерн:** Builder
+- **Санаты:** Creational
 - **Дәріс тақырыбы:** Құрушы паттерндер (Creational Design Patterns)
 - **Мәселе:** Өтінімді қажетті параметрлерді біртіндеп беру арқылы құру қажет.
 - **Кластар:** `RequestBuilder`, `Request`
@@ -70,3 +72,10 @@
 - **Кластар:** `RequestState`, `Request`, `RequestService`, `RequestObserver`, `ResidentNotificationObserver`
 - **Тест:** `RequestStateObserverCombinationTest`
 - **Мақсаты:** Өтінімнің күйін өзгерту және тұрғынға автоматты түрде хабарлау механизмдерін біріктіру.
+
+## Rejected Patterns (Қабылданбаған үлгілер)
+
+### Abstract Factory
+
+- **Себебі:** Жобада өтінімдердің тек екі түрі бар. Қосымша фабрикалар тобын құру әзірге қажет емес.
+- **Қағида:** YAGNI.
