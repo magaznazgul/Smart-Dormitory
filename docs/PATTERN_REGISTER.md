@@ -1,38 +1,77 @@
-# Design Pattern Register — Smart Dormitory
+# Smart Dormitory — Паттерндер тізімі
 
-## 1. Factory Method
+## 1. Factory Method (Фабрикалық әдіс)
 
 - **Санаты:** Creational
-- **Мәселе:** Өтінімдердің әртүрлі түрлерін құру логикасын бөлу қажет.
+- **Дәріс тақырыбы:** Құрушы паттерндер (Creational Design Patterns)
+- **Мәселе:** Өтінімдердің әртүрлі түрлерін құру логикасын бір-бірінен бөлу қажет.
 - **Кластар:** `RequestFactory`, `RepairRequestFactory`, `GeneralRequestFactory`
 - **Тест:** `RequestFactoryTest`
-- **Балама:** Abstract Factory
+- **Балама паттерн:** Abstract Factory
 
-## 2. Adapter
+## 2. Adapter (Адаптер)
 
 - **Санаты:** Structural
+- **Дәріс тақырыбы:** Құрылымдық паттерндер (Structural Design Patterns)
 - **Мәселе:** Ескі SMS қызметінің интерфейсі жаңа хабарлама жіберу интерфейсіне сәйкес келмейді.
 - **Кластар:** `NotificationService`, `LegacySmsService`, `SmsNotificationAdapter`
 - **Тест:** `AdapterTest`
-- **Балама:** Facade
+- **Балама паттерн:** Facade
 
-## 3. Observer
+## 3. Observer (Бақылаушы)
 
 - **Санаты:** Behavioral
+- **Дәріс тақырыбы:** Мінез-құлық паттерндері (Behavioral Design Patterns)
 - **Мәселе:** Өтінімнің күйі өзгерген кезде тұрғынға автоматты түрде хабарлау қажет.
 - **Кластар:** `RequestObserver`, `ResidentNotificationObserver`, `RequestService`
 - **Тест:** `ObserverTest`
-- **Балама:** Mediator
+- **Балама паттерн:** Mediator
 
-## 4. Iterator
+## 4. Iterator (Итератор)
 
 - **Санаты:** Behavioral
-- **Мәселе:** Келушілер тізімін ішкі құрылымын көрсетпей қарау қажет.
+- **Дәріс тақырыбы:** Мінез-құлық паттерндері (Behavioral Design Patterns)
+- **Мәселе:** Келушілер тізімін оның ішкі құрылымын көрсетпей біртіндеп қарау қажет.
 - **Кластар:** `VisitorCollection`, `Visitor`
 - **Тест:** `IteratorTest`
 - **Іске асырылуы:** Java тілінің стандартты `Iterator` механизмі қолданылады.
 - **Өзгеріс:** Артық `VisitorIterator` класы жойылды.
-- **Балама:** Stream API
+- **Балама паттерн:** Stream API
+
+## 5. State (Күй)
+
+- **Санаты:** Behavioral
+- **Дәріс тақырыбы:** Мінез-құлық паттерндері (Behavioral Design Patterns)
+- **Мәселе:** Өтінімнің ағымдағы күйіне байланысты орындалатын әрекеттерді басқару қажет.
+- **Кластар:** `RequestState`, `NewRequestState`, `AcceptedRequestState`, `InProgressRequestState`, `CompletedRequestState`, `RejectedRequestState`, `Request`
+- **Тест:** `RequestStateTest`
+- **Балама паттерн:** Strategy
+
+## 6. Strategy (Стратегия)
+
+- **Санаты:** Behavioral
+- **Дәріс тақырыбы:** Мінез-құлық паттерндері (Behavioral Design Patterns)
+- **Мәселе:** Өтінімнің басымдық деңгейін әртүрлі алгоритмдер арқылы есептеу қажет.
+- **Кластар:** `RequestPriorityStrategy`, `RepairPriorityStrategy`, `GeneralPriorityStrategy`, `RequestPriorityContext`
+- **Тест:** `RequestPriorityStrategyTest`
+- **Балама паттерн:** State
+
+## 7. Builder (Құрастырушы)
+
+- **Санаты:** Creational
+- **Дәріс тақырыбы:** Құрушы паттерндер (Creational Design Patterns)
+- **Мәселе:** Өтінімді қажетті параметрлерді біртіндеп беру арқылы құру қажет.
+- **Кластар:** `RequestBuilder`, `Request`
+- **Тест:** `RequestBuilderTest`
+- **Балама паттерн:** Factory Method
+
+## 8. Паттерндер комбинациясы (Combination)
+
+- **Паттерндер:** State + Observer
+- **Қолданылуы:** State паттерні өтінімнің күйін өзгертеді, ал Observer паттерні осы өзгеріс туралы бақылаушыларға хабарлайды.
+- **Кластар:** `RequestState`, `Request`, `RequestService`, `RequestObserver`, `ResidentNotificationObserver`
+- **Тест:** `RequestStateObserverCombinationTest`
+- **Мақсаты:** Өтінімнің күйін өзгерту және тұрғынға автоматты түрде хабарлау механизмдерін біріктіру.
 
 ## Rejected Patterns (Қабылданбаған үлгілер)
 

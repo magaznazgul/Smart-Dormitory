@@ -5,16 +5,25 @@ import com.smartdormitory.domain.RequestRepository;
 import com.smartdormitory.domain.RequestStatus;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class RequestService {
 
     private final RequestRepository repository;
-
     private final List<RequestObserver> observers = new ArrayList<>();
+    private final Map<String, RequestFactory> factories = new HashMap<>();
 
     public RequestService(RequestRepository repository) {
         this.repository = repository;
+
+        registerFactory("repair", new RepairRequestFactory());
+        registerFactory("other", new GeneralRequestFactory());
+    }
+
+    public void registerFactory(String category, RequestFactory factory) {
+        factories.put(category.toLowerCase(), factory);
     }
 
     public void addObserver(RequestObserver observer) {
@@ -34,13 +43,10 @@ public class RequestService {
             String description,
             String category
     ) {
+        RequestFactory factory = factories.get(category.toLowerCase());
 
-        RequestFactory factory;
-
-        if (category.equalsIgnoreCase("repair")) {
-            factory = new RepairRequestFactory();
-        } else {
-            factory = new GeneralRequestFactory();
+        if (factory == null) {
+            throw new IllegalArgumentException("Өтінім санаты табылмады!");
         }
 
         Request request = factory.createRequest(
@@ -61,7 +67,15 @@ public class RequestService {
                         new IllegalArgumentException("Өтінім табылмады!")
                 );
 
-        request.setStatus(status);
+        switch (status) {
+            case ACCEPTED -> request.accept();
+            case IN_PROGRESS -> request.startProgress();
+            case COMPLETED -> request.complete();
+            case REJECTED -> request.reject();
+            case NEW -> throw new IllegalArgumentException(
+                    "Өтінімнің бастапқы күйіне қайтару мүмкін емес!"
+            );
+        }
 
         notifyObservers(request);
     }

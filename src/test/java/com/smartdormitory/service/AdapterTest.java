@@ -7,6 +7,7 @@ import com.smartdormitory.domain.NotificationService;
 
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
+import java.nio.charset.StandardCharsets;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -18,7 +19,7 @@ class AdapterTest {
         PrintStream originalOut = System.out;
 
         try {
-            System.setOut(new PrintStream(output));
+            System.setOut(new PrintStream(output, true, StandardCharsets.UTF_8));
 
             LegacySmsService legacyService = new LegacySmsService();
             NotificationService adapter =
@@ -33,7 +34,7 @@ class AdapterTest {
             System.setOut(originalOut);
         }
 
-        String result = output.toString();
+        String result = output.toString(StandardCharsets.UTF_8);
 
         assertTrue(result.contains("SMS жіберілді!"));
         assertTrue(result.contains("+77001234567"));
