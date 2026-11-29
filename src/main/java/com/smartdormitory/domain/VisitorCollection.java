@@ -18,6 +18,6 @@ public class VisitorCollection implements Iterable<Visitor> {
 
     @Override
     public Iterator<Visitor> iterator() {
-        return new VisitorIterator(visitors);
+        return visitors.iterator();
     }
 }
