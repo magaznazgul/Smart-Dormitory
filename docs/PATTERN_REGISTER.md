@@ -2,36 +2,41 @@
 
 ## 1. Factory Method
 
-- **Pattern:** Factory Method
-- **Lecture:** Creational Design Patterns
-- **Problem:** Өтінімдердің әртүрлі түрлерін құру логикасын бір-бірінен бөлу қажет.
-- **Classes:** `RequestFactory`, `RepairRequestFactory`, `GeneralRequestFactory`
-- **Test:** `RequestFactoryTest`
-- **Alternative:** Abstract Factory
+- **Санаты:** Creational
+- **Мәселе:** Өтінімдердің әртүрлі түрлерін құру логикасын бөлу қажет.
+- **Кластар:** `RequestFactory`, `RepairRequestFactory`, `GeneralRequestFactory`
+- **Тест:** `RequestFactoryTest`
+- **Балама:** Abstract Factory
 
 ## 2. Adapter
 
-- **Pattern:** Adapter
-- **Lecture:** Structural Design Patterns
-- **Problem:** Ескі SMS қызметінің интерфейсі жаңа хабарлама жіберу интерфейсіне сәйкес келмейді.
-- **Classes:** `NotificationService`, `LegacySmsService`, `SmsNotificationAdapter`
-- **Test:** `AdapterTest`
-- **Alternative:** Facade
+- **Санаты:** Structural
+- **Мәселе:** Ескі SMS қызметінің интерфейсі жаңа хабарлама жіберу интерфейсіне сәйкес келмейді.
+- **Кластар:** `NotificationService`, `LegacySmsService`, `SmsNotificationAdapter`
+- **Тест:** `AdapterTest`
+- **Балама:** Facade
 
 ## 3. Observer
 
-- **Pattern:** Observer
-- **Lecture:** Behavioral Design Patterns
-- **Problem:** Өтінімнің күйі өзгерген кезде тұрғынға автоматты түрде хабарлау қажет.
-- **Classes:** `RequestObserver`, `ResidentNotificationObserver`, `RequestService`
-- **Test:** `ObserverTest`
-- **Alternative:** Mediator
+- **Санаты:** Behavioral
+- **Мәселе:** Өтінімнің күйі өзгерген кезде тұрғынға автоматты түрде хабарлау қажет.
+- **Кластар:** `RequestObserver`, `ResidentNotificationObserver`, `RequestService`
+- **Тест:** `ObserverTest`
+- **Балама:** Mediator
 
 ## 4. Iterator
 
-- **Pattern:** Iterator
-- **Lecture:** Behavioral Design Patterns
-- **Problem:** Келушілер тізімін ішкі құрылымын көрсетпей біртіндеп қарау қажет.
-- **Classes:** `VisitorIterator`, `VisitorCollection`, `Visitor`
-- **Test:** `IteratorTest`
-- **Alternative:** Stream API
+- **Санаты:** Behavioral
+- **Мәселе:** Келушілер тізімін ішкі құрылымын көрсетпей қарау қажет.
+- **Кластар:** `VisitorCollection`, `Visitor`
+- **Тест:** `IteratorTest`
+- **Іске асырылуы:** Java тілінің стандартты `Iterator` механизмі қолданылады.
+- **Өзгеріс:** Артық `VisitorIterator` класы жойылды.
+- **Балама:** Stream API
+
+## Rejected Patterns (Қабылданбаған үлгілер)
+
+### Abstract Factory
+
+- **Себебі:** Жобада өтінімдердің тек екі түрі бар. Қосымша фабрикалар тобын құру әзірге қажет емес.
+- **Қағида:** YAGNI.
