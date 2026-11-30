@@ -14,6 +14,14 @@ public class Announcement {
         this.createdAt = LocalDateTime.now();
     }
 
+    public Announcement(String title, String message,
+                        LocalDateTime createdAt) {
+
+        this.title = title;
+        this.message = message;
+        this.createdAt = createdAt;
+    }
+
     public String getTitle() {
         return title;
     }

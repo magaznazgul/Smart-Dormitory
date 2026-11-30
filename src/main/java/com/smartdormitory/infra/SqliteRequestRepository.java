@@ -8,8 +8,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-public class SqliteRequestRepository
-        implements RequestRepository, RequestObserver {
+public class SqliteRequestRepository implements RequestRepository, RequestObserver {
 
     private final String url;
 
@@ -114,6 +113,21 @@ public class SqliteRequestRepository
         }
 
         return Optional.empty();
+    }
+
+    @Override
+    public void deleteById(int id) {
+        String sql = "DELETE FROM requests WHERE id = ?";
+
+        try (Connection connection = connect();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setInt(1, id);
+            statement.executeUpdate();
+
+        } catch (SQLException e) {
+            throw new RuntimeException("Өтінімді жою мүмкін болмады!", e);
+        }
     }
 
     @Override

@@ -18,6 +18,15 @@ public class Visitor {
         this.visitTime = LocalDateTime.now();
     }
 
+    public Visitor(String visitorName, String residentName,
+                   String roomNumber, LocalDateTime visitTime) {
+
+        this.visitorName = visitorName;
+        this.residentName = residentName;
+        this.roomNumber = roomNumber;
+        this.visitTime = visitTime;
+    }
+
     public String getVisitorName() {
         return visitorName;
     }

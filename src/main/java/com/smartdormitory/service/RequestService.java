@@ -79,4 +79,13 @@ public class RequestService {
 
         notifyObservers(request);
     }
+
+    public void deleteRequest(int id) {
+        Request request = repository.findById(id)
+                .orElseThrow(() ->
+                        new IllegalArgumentException("Өтінім табылмады!")
+                );
+
+        repository.deleteById(request.getId());
+    }
 }

@@ -10,4 +10,6 @@ public interface RequestRepository {
     List<Request> findAll();
 
     Optional<Request> findById(int id);
+
+    void deleteById(int id);
 }

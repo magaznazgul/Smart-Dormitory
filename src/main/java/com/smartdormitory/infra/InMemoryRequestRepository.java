@@ -27,4 +27,9 @@ public class InMemoryRequestRepository implements RequestRepository {
                 .filter(request -> request.getId() == id)
                 .findFirst();
     }
+
+    @Override
+    public void deleteById(int id) {
+        requests.removeIf(request -> request.getId() == id);
+    }
 }
