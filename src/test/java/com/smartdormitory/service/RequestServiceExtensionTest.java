@@ -33,6 +33,11 @@ class RequestServiceExtensionTest {
                         .filter(request -> request.getId() == id)
                         .findFirst();
             }
+
+            @Override
+            public void deleteById(int id) {
+                requests.removeIf(request -> request.getId() == id);
+            }
         };
 
         RequestService service = new RequestService(repository);

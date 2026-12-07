@@ -6,6 +6,7 @@ import com.smartdormitory.domain.RequestStatus;
 import org.junit.jupiter.api.Test;
 
 import java.util.Optional;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -27,8 +28,13 @@ class RequestStateObserverCombinationTest {
             }
 
             @Override
-            public java.util.List<Request> findAll() {
-                return java.util.List.of(request);
+            public List<Request> findAll() {
+                return List.of(request);
+            }
+
+            @Override
+            public void deleteById(int id) {
+                // Тестілік репозиторийде жою қолданылмайды.
             }
         };
 

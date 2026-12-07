@@ -108,6 +108,12 @@ public class SqliteAnnouncementRepository
     @Override
     public void deleteByIndex(int index) {
 
+        if (index < 0) {
+            throw new IllegalArgumentException(
+                    "Хабарландыру табылмады!"
+            );
+        }
+
         String sql = """
                 DELETE FROM announcements
                 WHERE id = (

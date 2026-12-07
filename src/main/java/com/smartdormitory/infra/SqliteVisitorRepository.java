@@ -110,6 +110,10 @@ public class SqliteVisitorRepository implements VisitorRepository {
     @Override
     public void deleteByIndex(int index) {
 
+        if (index < 0) {
+            throw new IllegalArgumentException("Келуші табылмады!");
+        }
+
         String sql = """
                 DELETE FROM visitors
                 WHERE id = (
