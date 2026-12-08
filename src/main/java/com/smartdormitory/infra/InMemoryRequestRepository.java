@@ -10,9 +10,23 @@ import java.util.Optional;
 public class InMemoryRequestRepository implements RequestRepository {
 
     private final List<Request> requests = new ArrayList<>();
+    private int nextId = 1;
+
+    @Override
+    public Request saveNew(Request request) {
+        request.assignId(nextId++);
+        requests.add(request);
+        return request;
+    }
 
     @Override
     public void save(Request request) {
+        Optional<Request> existing = findById(request.getId());
+
+        if (existing.isPresent()) {
+            requests.removeIf(r -> r.getId() == request.getId());
+        }
+
         requests.add(request);
     }
 

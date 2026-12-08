@@ -10,6 +10,7 @@ public class Request {
     private RequestStatus status;
     private RequestState state = new NewRequestState();
 
+    // Ескі конструктор
     public Request(int id, String residentName,
                    String roomNumber, String description,
                    String category) {
@@ -22,8 +23,22 @@ public class Request {
         this.status = state.getStatus();
     }
 
+    // ID-сіз жаңа конструктор
+    public Request(String residentName, String roomNumber,
+                   String description, String category) {
+        this(0, residentName, roomNumber, description, category);
+    }
+
     public int getId() {
         return id;
+    }
+
+    // Репозиторий ID тағайындайды
+    public void assignId(int id) {
+        if (this.id != 0 || id <= 0) {
+            throw new IllegalArgumentException("ID тағайындау мүмкін емес!");
+        }
+        this.id = id;
     }
 
     public String getResidentName() {

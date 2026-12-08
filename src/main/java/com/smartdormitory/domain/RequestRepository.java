@@ -5,6 +5,11 @@ import java.util.Optional;
 
 public interface RequestRepository {
 
+    default Request saveNew(Request request) {
+        save(request);
+        return request;
+    }
+
     void save(Request request);
 
     List<Request> findAll();

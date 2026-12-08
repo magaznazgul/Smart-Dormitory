@@ -103,11 +103,18 @@ public class ConsoleUI {
         System.out.print("Санаты (repair немесе other): ");
         String category = scanner.nextLine();
 
-        int id = requestService.getAllRequests().size() + 1;
+        Request request;
 
-        requestService.createRequest(
-                id, name, room, description, category
-        );
+        try {
+            request = requestService.createRequest(
+                    name, room, description, category
+            );
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+            return;
+        }
+
+        int id = request.getId();
 
         System.out.println("Өтінім сәтті қосылды!");
 
@@ -161,6 +168,10 @@ public class ConsoleUI {
         try {
             requestService.updateStatus(id, status);
             System.out.println("Өтінім күйі өзгертілді!");
+
+        } catch (IllegalStateException e) {
+            System.out.println("Күйді өзгерту мүмкін емес: " + e.getMessage());
+
         } catch (IllegalArgumentException e) {
             System.out.println(e.getMessage());
         }
